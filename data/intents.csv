@@ -1,0 +1,141 @@
+question,intent
+상품 목록을 보여줘,product_inquiry
+전체 상품을 조회해줘,product_inquiry
+등록된 사료 상품을 알려줘,product_inquiry
+상품 정보를 확인하고 싶어,product_inquiry
+상품 1번 정보를 보여줘,product_inquiry
+상품 코드 FEED-001을 찾아줘,product_inquiry
+FEED-001 상품 정보를 알려줘,product_inquiry
+육계용 사료 상품을 찾아줘,product_inquiry
+공급 가능한 상품을 보여줘,product_inquiry
+공급 차단된 상품을 알려줘,product_inquiry
+활성 상태인 상품을 조회해줘,product_inquiry
+상품의 안전재고 기준을 알려줘,product_inquiry
+판매 중인 사료가 뭐야,product_inquiry
+사료 상품 종류를 확인해줘,product_inquiry
+이 제품의 기본 정보를 알려줘,product_inquiry
+상품명으로 사료를 검색해줘,product_inquiry
+공급 중인 제품을 찾아줘,product_inquiry
+사용하지 않는 상품이 있는지 알려줘,product_inquiry
+돼지용 사료 제품을 보여줘,product_inquiry
+육성 단계에 맞는 상품을 알려줘,product_inquiry
+로트 목록을 보여줘,lot_inquiry
+전체 로트를 조회해줘,lot_inquiry
+로트 10번 정보를 알려줘,lot_inquiry
+LOT-001 로트를 찾아줘,lot_inquiry
+상품 1번의 로트를 보여줘,lot_inquiry
+이 상품에 등록된 로트를 알려줘,lot_inquiry
+사용 가능한 로트를 조회해줘,lot_inquiry
+품질 차단된 로트를 알려줘,lot_inquiry
+유통기한이 지난 로트를 보여줘,lot_inquiry
+이번 달에 만료되는 로트를 알려줘,lot_inquiry
+로트별 품질 상태를 확인해줘,lot_inquiry
+로트의 제조일과 유통기한을 알려줘,lot_inquiry
+로트 정보 좀 보여줘,lot_inquiry
+이 배치의 품질 상태를 확인해줘,lot_inquiry
+사용할 수 없는 로트를 찾아줘,lot_inquiry
+곧 유통기한이 끝나는 로트가 있어,lot_inquiry
+제품별 생산 로트를 알려줘,lot_inquiry
+로트 번호로 조회하고 싶어,lot_inquiry
+품질에 문제가 있는 로트를 보여줘,lot_inquiry
+만료 예정인 사료 로트를 확인해줘,lot_inquiry
+주문 목록을 보여줘,order_inquiry
+전체 주문을 조회해줘,order_inquiry
+주문 1001번 정보를 알려줘,order_inquiry
+1001번 주문의 상세 내용을 보여줘,order_inquiry
+확정된 주문을 조회해줘,order_inquiry
+취소된 주문을 알려줘,order_inquiry
+처리 중인 주문이 있는지 보여줘,order_inquiry
+농장 20번의 주문을 조회해줘,order_inquiry
+오늘 들어온 주문을 알려줘,order_inquiry
+이번 주 주문 내역을 보여줘,order_inquiry
+주문 1001번의 품목을 알려줘,order_inquiry
+상품 1번이 포함된 주문을 찾아줘,order_inquiry
+주문 현황을 알려줘,order_inquiry
+최근 주문 내용을 확인해줘,order_inquiry
+농가에서 요청한 주문을 보여줘,order_inquiry
+아직 확정되지 않은 주문이 있어,order_inquiry
+주문 번호로 조회해줘,order_inquiry
+배송 예정인 주문을 확인해줘,order_inquiry
+특정 기간의 주문을 찾아줘,order_inquiry
+주문한 상품과 수량을 알려줘,order_inquiry
+출하 목록을 보여줘,shipment_inquiry
+전체 출하를 조회해줘,shipment_inquiry
+출하 3001번 정보를 알려줘,shipment_inquiry
+3001번 출하의 상세 내용을 보여줘,shipment_inquiry
+확정된 출하를 조회해줘,shipment_inquiry
+취소된 출하를 알려줘,shipment_inquiry
+출하 대기 중인 건을 보여줘,shipment_inquiry
+최근 출하 내역을 알려줘,shipment_inquiry
+출하 3001번의 품목을 보여줘,shipment_inquiry
+주문 품목 5001번의 출하 이력을 알려줘,shipment_inquiry
+로트 10번의 출하 이력을 조회해줘,shipment_inquiry
+오늘 출하된 내역을 알려줘,shipment_inquiry
+출하 현황을 알려줘,shipment_inquiry
+가장 최근 출하를 보여줘,shipment_inquiry
+출고 완료된 내역을 확인해줘,shipment_inquiry
+아직 출하되지 않은 건을 알려줘,shipment_inquiry
+출하 번호로 조회해줘,shipment_inquiry
+어떤 로트가 출하됐는지 알려줘,shipment_inquiry
+주문별 출하 내역을 보여줘,shipment_inquiry
+취소된 출고 건을 확인해줘,shipment_inquiry
+현재 재고를 알려줘,inventory_inquiry
+전체 재고 현황을 보여줘,inventory_inquiry
+상품별 재고를 조회해줘,inventory_inquiry
+상품 1번의 현재 재고를 알려줘,inventory_inquiry
+FEED-001의 재고가 얼마나 있어,inventory_inquiry
+로트 10번의 현재고를 알려줘,inventory_inquiry
+LOT-001의 재고 수량을 확인해줘,inventory_inquiry
+로트별 재고를 보여줘,inventory_inquiry
+사용 가능한 재고를 알려줘,inventory_inquiry
+이 상품의 가용재고를 확인해줘,inventory_inquiry
+최근 재고 이동 내역을 보여줘,inventory_inquiry
+로트 10번의 입출고 내역을 알려줘,inventory_inquiry
+재고 얼마나 남았어,inventory_inquiry
+남아 있는 사료 수량을 알려줘,inventory_inquiry
+제품별 현재고를 확인해줘,inventory_inquiry
+창고에 있는 물량을 보여줘,inventory_inquiry
+사용 가능한 물량이 얼마야,inventory_inquiry
+이 로트에 남은 수량을 알려줘,inventory_inquiry
+입고와 출고 기록을 확인해줘,inventory_inquiry
+현재 보유 중인 사료를 보여줘,inventory_inquiry
+재고가 부족한 상품을 알려줘,inventory_shortage_analysis
+재고 부족 현황을 분석해줘,inventory_shortage_analysis
+안전재고보다 적은 상품을 보여줘,inventory_shortage_analysis
+안전재고 기준으로 부족한 수량을 알려줘,inventory_shortage_analysis
+상품 1번의 재고가 부족한지 확인해줘,inventory_shortage_analysis
+FEED-001의 부족 수량을 계산해줘,inventory_shortage_analysis
+주문을 처리하기에 재고가 충분한지 알려줘,inventory_shortage_analysis
+주문 1001번에 필요한 재고가 부족한지 분석해줘,inventory_shortage_analysis
+확정 주문을 반영한 재고 부족을 알려줘,inventory_shortage_analysis
+주문 잔량과 가용재고를 비교해줘,inventory_shortage_analysis
+출하 후 안전재고가 부족해지는 상품을 알려줘,inventory_shortage_analysis
+어떤 주문이 재고 부족의 영향을 받는지 알려줘,inventory_shortage_analysis
+재고가 모자란 제품을 찾아줘,inventory_shortage_analysis
+물량이 부족한 사료가 있어,inventory_shortage_analysis
+주문 수량을 채울 수 있는지 확인해줘,inventory_shortage_analysis
+현재고로 주문을 처리할 수 있어,inventory_shortage_analysis
+안전 재고선 아래인 제품을 알려줘,inventory_shortage_analysis
+부족분이 몇 킬로인지 알려줘,inventory_shortage_analysis
+출고하고 나면 재고가 부족해지는지 확인해줘,inventory_shortage_analysis
+재고 부족 때문에 영향받는 주문을 찾아줘,inventory_shortage_analysis
+출하 위험이 있는 주문을 알려줘,shipment_risk_analysis
+출하 지연 위험을 분석해줘,shipment_risk_analysis
+주문 1001번을 정상 출하할 수 있는지 알려줘,shipment_risk_analysis
+1001번 주문의 출하 가능 여부를 분석해줘,shipment_risk_analysis
+배송 예정일이 지난 미출하 주문을 보여줘,shipment_risk_analysis
+배송 예정일까지 출하하기 어려운 주문을 알려줘,shipment_risk_analysis
+재고 부족으로 출하가 위험한 주문을 찾아줘,shipment_risk_analysis
+가용 로트가 없어서 출하하기 어려운 주문을 알려줘,shipment_risk_analysis
+공급 차단 상품이 포함된 주문을 보여줘,shipment_risk_analysis
+주문 잔량과 배송 예정일을 기준으로 위험을 분석해줘,shipment_risk_analysis
+출하 위험의 원인과 근거를 설명해줘,shipment_risk_analysis
+오늘 확인해야 할 출하 위험 주문을 알려줘,shipment_risk_analysis
+배송이 늦어질 주문이 있는지 알려줘,shipment_risk_analysis
+제때 출하하기 어려운 주문을 찾아줘,shipment_risk_analysis
+이 주문을 예정일에 보낼 수 있어,shipment_risk_analysis
+출고에 문제가 생길 주문을 알려줘,shipment_risk_analysis
+재고 때문에 배송이 위험한지 확인해줘,shipment_risk_analysis
+출하할 로트가 충분한지 분석해줘,shipment_risk_analysis
+배송일이 지났는데 남은 주문을 찾아줘,shipment_risk_analysis
+주문별 출하 지연 원인을 설명해줘,shipment_risk_analysis

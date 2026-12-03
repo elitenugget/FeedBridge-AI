@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사료 공급망 ai 에이전트 테스트</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f5f7;
+      color: #1f2937;
+      font-family: Arial, "Malgun Gothic", sans-serif;
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      width: min(760px, calc(100% - 32px));
+      height: min(760px, calc(100vh - 40px));
+      margin: 20px auto;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #dbe1e8;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .chat-header {
+      padding: 20px;
+      color: #ffffff;
+      background: #2563eb;
+    }
+
+    .chat-header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .chat-header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 80%;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .message.user {
+      margin-left: auto;
+      color: #ffffff;
+      background: #2563eb;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.bot {
+      margin-right: auto;
+      background: #eef2f7;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.error {
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      padding: 16px;
+      border-top: 1px solid #dbe1e8;
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      font-size: 15px;
+      border: 1px solid #b8c2ce;
+      border-radius: 8px;
+    }
+
+    .chat-form input:focus {
+      border-color: #2563eb;
+      outline: 2px solid rgba(37, 99, 235, 0.15);
+    }
+
+    .chat-form button {
+      padding: 0 20px;
+      color: #ffffff;
+      font-weight: bold;
+      background: #2563eb;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .chat-form button:disabled {
+      background: #94a3b8;
+      cursor: wait;
+    }
+  </style>
+</head>
+<body>
+  <main class="chat-container">
+    <header class="chat-header">
+      <h1>사료 공급망 ai 에이전트</h1>
+      <p>상품·로트·주문·출하·재고 정보를 질문해 보세요.</p>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="message bot">안녕하세요. 확인할 업무 내용을 입력해 주세요.</div>
+    </section>
+
+    <form id="chat-form" class="chat-form">
+      <input
+        id="question"
+        type="text"
+        placeholder="예: 주문 1001번의 출하 위험을 알려줘"
+        autocomplete="off"
+        required
+      >
+      <button id="send-button" type="submit">전송</button>
+    </form>
+  </main>
+
+  <script>
+    const chatForm = document.getElementById("chat-form");
+    const questionInput = document.getElementById("question");
+    const sendButton = document.getElementById("send-button");
+    const messages = document.getElementById("messages");
+
+    let conversationId = null;
+
+    function addMessage(text, type) {
+      const message = document.createElement("div");
+      message.className = `message ${type}`;
+      message.textContent = text;
+      messages.appendChild(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendQuestion(question) {
+      const response = await fetch("/chat-api/v1/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: question,
+          conversation_id: conversationId
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.conversation_id) {
+        conversationId = result.conversation_id;
+      }
+
+      if (!response.ok || result.status === "error") {
+        const errorMessage = result.error?.message || "요청을 처리할 수 없습니다.";
+        throw new Error(errorMessage);
+      }
+
+      return result.answer || "답변 내용이 없습니다.";
+    }
+
+    chatForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const question = questionInput.value.trim();
+      if (!question) {
+        return;
+      }
+
+      addMessage(question, "user");
+      questionInput.value = "";
+      questionInput.disabled = true;
+      sendButton.disabled = true;
+      sendButton.textContent = "대기 중";
+
+      try {
+        const answer = await sendQuestion(question);
+        addMessage(answer, "bot");
+      } catch (error) {
+        addMessage(error.message, "bot error");
+      } finally {
+        questionInput.disabled = false;
+        sendButton.disabled = false;
+        sendButton.textContent = "전송";
+        questionInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
