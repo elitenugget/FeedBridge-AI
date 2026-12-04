@@ -21,7 +21,7 @@ FeedBridge의 상품, 농장, 로트, 주문, 출하 및 재고 데이터는 Spr
 | --- | --- |
 | 운영체제 | Windows |
 | IDE | IntelliJ IDEA |
-| Python | 3.12.10 |
+| Python | 3.13.18 |
 | AI 에이전트 서버 | FastAPI / Uvicorn |
 | 기존 백엔드 | Spring Boot / JPA |
 | 데이터베이스 | Oracle |
@@ -40,6 +40,54 @@ FeedBridge의 상품, 농장, 로트, 주문, 출하 및 재고 데이터는 Spr
 - Decimal: 수량 계산의 정확도 유지
 - Ollama / `gemma3:4b`: 실제 조회·분석 결과를 한국어 답변으로 생성
 - HTML / CSS / JavaScript: 독립 실행 가능한 챗봇 테스트 화면
+
+## 사용 라이브러리
+
+다음 버전은 2026년 12월 4일 `final-project-chatbot` Conda 환경에서 확인한 값입니다.
+
+### 프로젝트에서 직접 사용하는 라이브러리
+
+| 라이브러리 | 버전 | 사용 목적 |
+| --- | ---: | --- |
+| `fastapi` | 0.165.0 | 챗봇 REST API, 상태 확인 API 및 테스트 화면 제공 |
+| `uvicorn` | 0.55.0 | FastAPI 애플리케이션 실행을 위한 ASGI 서버 |
+| `pydantic` | 2.14.4 | 질문 요청과 챗봇 응답 데이터 검증 |
+| `requests` | 2.34.2 | Spring Boot REST API와 Ollama API 호출 |
+| `pandas` | 3.1.2 | 조회 데이터 변환 및 재고·출하 위험 분석 |
+| `scikit-learn` | 1.9.1 | 문자 단위 TF-IDF 벡터화와 코사인 유사도 계산 |
+
+### 함께 설치된 의존성 라이브러리
+
+아래 패키지는 위 라이브러리를 설치할 때 함께 설치된 하위 의존성입니다.
+
+| 라이브러리 | 버전 | 라이브러리 | 버전 |
+| --- | ---: | --- | ---: |
+| `annotated-doc` | 0.0.7 | `annotated-types` | 0.8.0 |
+| `anyio` | 4.16.0 | `certifi` | 2026.11.20 |
+| `charset-normalizer` | 3.5.3 | `click` | 8.5.1 |
+| `cloudpickle` | 3.1.3 | `h11` | 0.16.0 |
+| `idna` | 3.20 | `joblib` | 1.6.0 |
+| `narwhals` | 2.30.0 | `numpy` | 2.5.5 |
+| `opentelemetry-api` | 1.45.3 | `packaging` | 26.3 |
+| `pydantic-core` | 2.50.5 | `python-dateutil` | 4.0.0 |
+| `scipy` | 1.18.1 | `starlette` | 1.10.0 |
+| `threadpoolctl` | 3.8.0 | `typing-extensions` | 4.16.0 |
+| `typing-inspection` | 0.4.5 | `tzdata` | 2026.6 |
+| `urllib3` | 2.8.0 |  |  |
+
+가상환경의 패키지 관리 도구는 `pip` 26.2.2, `setuptools` 84.2.1, `wheel` 0.48.0입니다.
+
+다음 Python 표준 라이브러리도 사용합니다. 표준 라이브러리는 별도로 설치하지 않습니다.
+
+- `csv`: `intents.csv` 읽기
+- `re`: 한국어 질문 정규화와 검색 조건 추출
+- `datetime`, `zoneinfo`: 날짜 조건과 애플리케이션 시간대 처리
+- `decimal`: 재고 및 수량의 정확한 계산
+- `json`: Ollama 프롬프트용 데이터 변환
+- `uuid`: 요청 ID와 대화 ID 생성
+- `pathlib`: 테스트 HTML 파일 경로 처리
+
+Ollama는 Python 라이브러리가 아니라 별도로 실행되는 로컬 LLM 서버입니다. 이 프로젝트는 `requests`로 Ollama의 `/api/chat` API를 호출합니다.
 
 ## 주요 기능
 
@@ -160,7 +208,7 @@ final_project_chatbot/
 이미 가상환경이 있다면 생성 명령은 생략합니다.
 
 ```cmd
-conda create -n final-project-chatbot python=3.12
+conda create -n final-project-chatbot python=3.13
 conda activate final-project-chatbot
 cd /d C:\PythonStudy\final_project_chatbot
 ```
